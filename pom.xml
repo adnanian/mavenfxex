@@ -31,14 +31,22 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
-                <executions>
-                    <execution>
-                        <id>default-cli</id>
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>default-cli</id>-->
                         <configuration>
-                            <mainClass>com.demo.mavenfxex.App</mainClass>
+                            <mainClass>com.demo.mavenfxex/com.demo.mavenfxex.App</mainClass>
+                            <!--This option is used to suppress the following errors/warnings:-->
+                            <!--WARNING: A restricted method in java.lang.System has been called-->
+                            <!--WARNING: java.lang.System::load has been called by com.sun.glass.utils.NativeLibLoader in module javafx.graphics-->
+                            <!--WARNING: Use -enable-native-access=javafx.graphics to avoid a warning for callers in this module-->
+                            <!--WARNING: Restricted methods will be blocked in a future release unless native access is enabled-->
+                            <options>
+                                <option>--enable-native-access=javafx.graphics,javafx.media,javafx.web</option>
+                            </options>
                         </configuration>
-                    </execution>
-                </executions>
+<!--                    </execution>-->
+<!--                </executions>-->
             </plugin>
         </plugins>
     </build>

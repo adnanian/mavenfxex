@@ -1,4 +1,30 @@
 package com.demo.mavenfxex;
 
-public class App {
+import javafx.application.Application;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class App extends Application {
+    /**
+     * @param stage
+     * @throws Exception
+     */
+    @Override
+    public void start(Stage stage) throws Exception {
+        VBox root = new VBox();
+        root.setAlignment(Pos.CENTER);
+        Label label = new Label("Hello, World!");
+        root.getChildren().add(label);
+        Scene scene = new Scene(root, 350, 300);
+        stage.setTitle("MavenFX");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    static void main(String[] args) {
+        launch();
+    }
 }
